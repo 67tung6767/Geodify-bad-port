@@ -44,7 +44,13 @@ jobs:
           combine: true
           sdk: 'nightly'
           target: ${{ matrix.config.target }}
-
+      - name: Inspect dependency headers
+        if: always()
+        shell: bash
+        run: |
+          echo "Searching for ObjectModify.hpp..."
+          find . -type f -iname "ObjectModify.hpp"
+  
   package:
     name: Package builds
     runs-on: ubuntu-latest
