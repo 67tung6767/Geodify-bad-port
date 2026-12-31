@@ -48,9 +48,12 @@ jobs:
         if: always()
         shell: bash
         run: |
-          echo "Searching for ObjectModify.hpp..."
+          echo "=== geode-deps directory ==="
+          ls -la build/geode-deps || true
+          echo "=== Dependency files ==="
+          find build/geode-deps -type f | head -200
+          echo "=== Searching for ObjectModify.hpp ==="
           find . -type f -iname "ObjectModify.hpp"
-  
   package:
     name: Package builds
     runs-on: ubuntu-latest
